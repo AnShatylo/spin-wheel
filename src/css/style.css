@@ -1,0 +1,150 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  font-family: BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
+    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+a,
+p {
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  font-size: 25px;
+  font-weight: bold;
+  padding-top: 0.3rem;
+  color: #ffd136;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 850px;
+  padding: 10px 10px 0 10px;
+  margin: 0 auto;
+}
+
+/* header */
+
+.header {
+  padding: 10px 0 15px 0;
+  text-align: center;
+  background-color: #5d80a6;
+}
+
+/* spin wheel */
+
+.spin-wheel-wrap {
+  position: relative;
+  margin: 1em auto 0;
+  width: 100%;
+  overflow: hidden;
+  max-width: 400px;
+}
+
+.spin-wheel-img {
+  width: 100%;
+  height: auto;
+}
+
+.spin-wheel-gift {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70px;
+  height: auto;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
+
+/* comments */
+
+.comments-header,
+.comments-subtotal,
+.comment-single {
+  background-color: rgb(238, 239, 244);
+  border-bottom: 2px solid rgb(255, 255, 255);
+  padding: 10px;
+}
+
+.comments-header {
+  font-size: 13px;
+  color: #8e8e8e;
+}
+
+.blue-text {
+  color: #5d80a6;
+  font-size: 14px;
+}
+
+.comments-subtotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+}
+
+.comments-subtotal-show {
+  color: #3b5898;
+}
+
+.comments-subtotal-qty {
+  color: #9e9e9e;
+}
+
+/* single comment */
+
+.comment-single {
+  display: flex;
+  gap: 10px;
+}
+
+.comment-autor-img {
+  display: block;
+  width: auto;
+  height: 50px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.comment-single-content {
+  color: #333;
+  font-size: 14px;
+  margin: 4px auto;
+}
+
+.comment-autor-name {
+  font-weight: bold;
+  color: #3b5898;
+  margin: 0px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.comment-single-actions {
+  display: flex;
+  gap: 5px;
+  font-size: 13px;
+}
+
+
