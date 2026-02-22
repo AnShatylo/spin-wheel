@@ -1,18 +1,95 @@
-// Swal.fire({
-//   title: "Congratulations!",
-//   html: "<p>You can get <br><span class='first-popup-price'>$3,000</span></p>",
-//   confirmButtonText: "Ok",
-//   allowOutsideClick: false,
-//   allowEscapeKey: false,
-//   allowEnterKey: false,
-//   customClass: {
-//     popup: "first-popup popup-wrap",
-//     htmlContainer: "first-popup-container",
-//     confirmButton: "popup-btn first-popup-btn",
-//     title: "first-popup-title",
-//     actions: "first-popup-actions",
-//   },
-// });
+const fullSpins = 8;
+const firstSpinTargetDeg = 140;
+
+const secondFullSpins = 16;
+const secondSpinTargetDeg = 360;
+
+const thirdFullSpins = 32;
+const thirdSpinTargetDeg = 270;
+
+const spinWheel = document.querySelector(".spin-wheel-img");
+
+
+
+
+Swal.fire({
+  title: "Congratulations!",
+  html: "<p>You can get <br><span class='first-popup-price'>$3,000</span></p>",
+  confirmButtonText: "Ok",
+  allowOutsideClick: false,
+  allowEscapeKey: false,
+  allowEnterKey: false,
+  customClass: {
+    popup: "first-popup popup-wrap",
+    htmlContainer: "first-popup-container",
+    confirmButton: "popup-btn first-popup-btn",
+    title: "first-popup-title",
+    actions: "first-popup-actions",
+  }
+}).then(() => {
+  firstSpinWheel(firstSpinTargetDeg);
+});
+
+
+
+
+
+
+
+function firstSpinWheel(targetDeg) {
+  if (!spinWheel) return;
+
+  const totalRotation = fullSpins * 360 + targetDeg;
+
+  spinWheel.addEventListener(
+    "transitionend",
+    function onSpinEnd(e) {
+      if (e.propertyName !== "transform") return;
+      spinWheel.removeEventListener("transitionend", onSpinEnd);
+      showSecondPopup();
+    },
+    { once: false }
+  );
+
+  spinWheel.style.transform = `rotate(${totalRotation}deg)`;
+}
+
+function secondSpinWheel(targetDeg) {
+  if (!spinWheel) return;
+
+  const totalRotation = secondFullSpins * 360 + targetDeg;
+
+  spinWheel.addEventListener(
+    "transitionend",
+    function onSpinEnd(e) {
+      if (e.propertyName !== "transform") return;
+      spinWheel.removeEventListener("transitionend", onSpinEnd);
+      showThirdPopup();
+    },
+    { once: false }
+  );
+
+  spinWheel.style.transform = `rotate(${totalRotation}deg)`;
+}
+
+function thirdSpinWheel(targetDeg) {
+  if (!spinWheel) return;
+
+  const totalRotation = thirdFullSpins * 360 + targetDeg;
+
+  spinWheel.addEventListener(
+    "transitionend",
+    function onSpinEnd(e) {
+      if (e.propertyName !== "transform") return;
+      spinWheel.removeEventListener("transitionend", onSpinEnd);
+      showFinalPopup();
+    },
+    { once: false }
+  );
+
+  spinWheel.style.transform = `rotate(${totalRotation}deg)`;
+}
+
 
 function showSecondPopup() {
   return Swal.fire({
@@ -31,6 +108,8 @@ function showSecondPopup() {
       actions: "second-popup-actions",
       icon: "unic-popup-icon",
     },
+  }).then(() => {
+    secondSpinWheel(secondSpinTargetDeg);
   });
 }
 
@@ -51,6 +130,8 @@ function showThirdPopup() {
       actions: "third-popup-actions",
       icon: "unic-popup-icon",
     },
+  }).then(() => {
+    thirdSpinWheel(thirdSpinTargetDeg);
   });
 }
 
