@@ -9,9 +9,6 @@ const thirdSpinTargetDeg = 270;
 
 const spinWheel = document.querySelector(".spin-wheel-img");
 
-
-
-
 Swal.fire({
   title: "Congratulations!",
   html: "<p>You can get <br><span class='first-popup-price'>$3,000</span></p>",
@@ -25,16 +22,10 @@ Swal.fire({
     confirmButton: "popup-btn first-popup-btn",
     title: "first-popup-title",
     actions: "first-popup-actions",
-  }
+  },
 }).then(() => {
   firstSpinWheel(firstSpinTargetDeg);
 });
-
-
-
-
-
-
 
 function firstSpinWheel(targetDeg) {
   if (!spinWheel) return;
@@ -89,7 +80,6 @@ function thirdSpinWheel(targetDeg) {
 
   spinWheel.style.transform = `rotate(${totalRotation}deg)`;
 }
-
 
 function showSecondPopup() {
   return Swal.fire({

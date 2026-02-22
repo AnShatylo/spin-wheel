@@ -2,8 +2,7 @@
   box-sizing: border-box;
   padding: 0;
   margin: 0;
-  font-family: BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
-    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  font-family: Arial, sans-serif;
 }
 
 h1,
@@ -65,7 +64,7 @@ li {
   height: auto;
   display: block;
   transform-origin: center center;
-  transition: transform 7s cubic-bezier(0.17, 0.67, 0.12, 0.99); 
+  transition: transform 7s cubic-bezier(0.17, 0.67, 0.12, 0.99);
 }
 
 .spin-wheel-gift {
@@ -119,6 +118,7 @@ li {
 .comment-single {
   display: flex;
   gap: 10px;
+  cursor: pointer;
 }
 
 .comment-autor-img {
